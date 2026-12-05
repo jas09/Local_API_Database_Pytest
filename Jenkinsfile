@@ -73,9 +73,9 @@ pipeline {
                 reportBuildPolicy: 'ALWAYS'
             ])
 
-            jiraSendBuildInfo branch: 'main',
+            jiraSendBuildInfo(
                 site: 'azharullamohammed2.atlassian.net',
-                branch: 'SCRUM-8-main'
+                branch: 'SCRUM-8-main')
         }
     }
 }

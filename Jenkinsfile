@@ -58,11 +58,11 @@ pipeline {
         always {
             publishHTML(target: [
                 reportDir: 'reports',
-                reportFiles: 'report.html',
+                reportFiles: 'report*.html',
                 reportName: 'API Database Test Report',
                 keepAll: true,
                 alwaysLinkToLastBuild: true,
-                allowMissing: true
+                allowMissing: false
             ])
 
             allure([

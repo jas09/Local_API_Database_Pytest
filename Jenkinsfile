@@ -82,13 +82,10 @@ pipeline {
             if (fileExists('reports/junit-results.xml')) {
                 withEnv(["PIPELINE_RESULT=${currentBuild.currentResult ?: 'UNKNOWN'}"]) {
                     withCredentials([
-                        string(
-                            credentialsId: 'jira-account-email',
-                            variable: 'JIRA_EMAIL'
-                        ),
-                        string(
+                        usernamePassword(
                             credentialsId: 'jira-api-creds',
-                            variable: 'JIRA_API_TOKEN'
+                            usernameVariable: 'JIRA_EMAIL',
+                            passwordVariable: 'JIRA_API_TOKEN'
                         )
                     ]) {
                         bat '''

@@ -47,10 +47,7 @@ pipeline {
                         if not exist reports mkdir reports
                         if not exist allure-results mkdir allure-results
 
-                        %VENV%\\Scripts\\python.exe -m pytest tests ^
-                            --alluredir=allure-results ^
-                            --html=reports/report.html ^
-                            --self-contained-html
+                        %VENV%\\Scripts\\python.exe -m pytest tests --alluredir=allure-results
                     '''
                 }
             }

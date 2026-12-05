@@ -55,27 +55,50 @@ pipeline {
     }
 
     post {
-        always {
-            publishHTML(target: [
-                reportDir: 'reports',
-                reportFiles: 'report*.html',
-                reportName: 'API Database Test Report',
-                keepAll: true,
-                alwaysLinkToLastBuild: true,
-                allowMissing: false
-            ])
+    always {
+        publishHTML(target: [
+            reportDir: 'reports',
+            reportFiles: 'report*.html',
+            reportName: 'API Database Test Report',
+            keepAll: true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: false
+        ])
 
-            allure([
-                results: [[path: 'allure-results']],
-                includeProperties: false,
-                jdk: '',
-                properties: [],
-                reportBuildPolicy: 'ALWAYS'
-            ])
+        allure([
+            results: [[path: 'allure-results']],
+            includeProperties: false,
+            jdk: '',
+            properties: [],
+            reportBuildPolicy: 'ALWAYS'
+        ])
 
-            jiraSendBuildInfo(
-                site: 'azharullamohammed2.atlassian.net',
-                branch: 'SCRUM-8-main')
+        jiraSendBuildInfo(
+            site: 'azharullamohammed2.atlassian.net',
+            branch: 'SCRUM-8-main'
+        )
+
+        script {
+            if (fileExists('reports/junit-results.xml')) {
+                withEnv(["PIPELINE_RESULT=${currentBuild.currentResult ?: 'UNKNOWN'}"]) {
+                    withCredentials([
+                        string(
+                            credentialsId: 'jira-account-email',
+                            variable: 'JIRA_EMAIL'
+                        ),
+                        string(
+                            credentialsId: 'jira-api-creds',
+                            variable: 'JIRA_API_TOKEN'
+                        )
+                    ]) {
+                        bat '''
+                            %VENV%\\Scripts\\python.exe scripts\\post_jira_results.py
+                        '''
+                    }
+                }
+            } else {
+                echo 'JUnit XML not found; skipping Jira test summary comment.'
+            }
         }
     }
 }

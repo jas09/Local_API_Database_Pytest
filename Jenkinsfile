@@ -74,7 +74,8 @@ pipeline {
             ])
 
             jiraSendBuildInfo branch: 'main',
-                site: 'azharullamohammed2.atlassian.net'
+                site: 'azharullamohammed2.atlassian.net',
+                issueKeys: ['SCRUM-8']
         }
     }
 }

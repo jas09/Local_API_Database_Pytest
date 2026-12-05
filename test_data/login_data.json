@@ -1,0 +1,96 @@
+{
+  "invalid_login_scenarios": [
+    {
+      "test_case": "Invalid Password",
+      "username": "jas",
+      "password": "wrong1",
+      "expected_status": 401,
+      "expected_message": "Bad username or password"
+    },
+    {
+      "test_case": "Invalid Username",
+      "username": "wrong2",
+      "password": "1234",
+      "expected_status": 401,
+      "expected_message": "Bad username or password"
+    },
+    {
+      "test_case": "Invalid Username & Invalid Password",
+      "username": "wrong3",
+      "password": "wrong3",
+      "expected_status": 401,
+      "expected_message": "Bad username or password"
+    },
+    {
+      "test_case": "Blank Username & Blank Password",
+      "username": "",
+      "password": "",
+      "expected_status": 401,
+      "expected_message": "Bad username or password"
+    },
+    {
+      "test_case": "Blank Username",
+      "username": "",
+      "password": "1234",
+      "expected_status": 401,
+      "expected_message": "Bad username or password"
+    },
+    {
+      "test_case": "Blank Password",
+      "username": "jas",
+      "password": "",
+      "expected_status": 401,
+      "expected_message": "Bad username or password"
+    }
+  ],
+  "valid_login_scenarios": [
+    {
+      "test_case": "Admin Login",
+      "username": "jas",
+      "expected_role": "ADMIN",
+      "expected_status": 200
+    },
+    {
+      "test_case": "USER Login",
+      "username": "jas1",
+      "expected_role": "USER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "USER Login",
+      "username": "jas2",
+      "expected_role": "USER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "READONLY Login",
+      "username": "jas3",
+      "expected_role": "READONLY",
+      "expected_status": 200
+    },
+    {
+      "test_case": "USER Login",
+      "username": "jas4",
+      "expected_role": "USER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "MANAGER Login",
+      "username": "jas5",
+      "expected_role": "MANAGER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "MANAGER Login",
+      "username": "jas6",
+      "expected_role": "MANAGER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "GUEST Login",
+      "username": "jas7",
+      "expected_role": "GUEST",
+      "expected_status": 200
+    }
+  ]
+}

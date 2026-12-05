@@ -1,0 +1,66 @@
+{
+    "add_book_authorizations": [
+        {
+            "test_case": "Admin Can Add Book",
+            "role": "ADMIN",
+            "expected_status": 200
+        },
+        {
+            "test_case": "Manager Can Add Book",
+            "role": "MANAGER",
+            "expected_status": 200
+        },
+        {
+            "test_case": "User Can Add Book",
+            "role": "USER",
+            "expected_status": 200
+        },
+        {
+            "test_case": "ReadOnly Cannot Add Book",
+            "role": "READONLY",
+            "expected_status": 403
+        },
+        {
+            "test_case": "Guest Cannot Add Book",
+            "role": "GUEST",
+            "expected_status": 403
+        }
+    ],
+    "duplicate_book_scenarios": [
+        {
+            "test_case": "Admin Duplicate Book",
+            "role": "ADMIN",
+            "first_status": 200,
+            "second_status": 409
+        },
+        {
+            "test_case": "Manager Duplicate Book",
+            "role": "MANAGER",
+            "first_status": 200,
+            "second_status": 409
+        },
+        {
+            "test_case": "User Duplicate Book",
+            "role": "USER",
+            "first_status": 200,
+            "second_status": 409
+        }
+    ],
+    "add_book_valid_authorizations": [
+        {
+            "test_case": "Admin Can Add Book",
+            "role": "ADMIN",
+            "expected_status": 200
+        },
+        {
+            "test_case": "Manager Can Add Book",
+            "role": "MANAGER",
+            "expected_status": 200
+        },
+        {
+            "test_case": "User Can Add Book",
+            "role": "USER",
+            "expected_status": 200
+        }
+    ]
+}

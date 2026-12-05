@@ -1,0 +1,166 @@
+{
+  "add_book_scenarios": [
+
+    {
+      "test_case": "Blank Payload",
+      "username": "jas",
+      "remove_field": "ALL",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Missing Name",
+      "username": "jas",
+      "remove_field": "name",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Missing Category Code",
+      "username": "jas",
+      "remove_field": "categoryCode",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Missing Book Number",
+      "username": "jas",
+      "remove_field": "bookNumber",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Missing Author",
+      "username": "jas",
+      "remove_field": "author",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Empty Name",
+      "username": "jas",
+      "field": "name",
+      "value": "",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Empty Category Code",
+      "username": "jas",
+      "field": "categoryCode",
+      "value": "",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Empty Book Number",
+      "username": "jas",
+      "field": "bookNumber",
+      "value": "",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Empty Author",
+      "username": "jas",
+      "field": "author",
+      "value": "",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Null Name",
+      "username": "jas",
+      "field": "name",
+      "value": null,
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Null Category Code",
+      "username": "jas",
+      "field": "categoryCode",
+      "value": null,
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Null Book Number",
+      "username": "jas",
+      "field": "bookNumber",
+      "value": null,
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Null Author",
+      "username": "jas",
+      "field": "author",
+      "value": null,
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Whitespace Name",
+      "username": "jas",
+      "field": "name",
+      "value": "   ",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+
+    {
+      "test_case": "Whitespace Author",
+      "username": "jas",
+      "field": "author",
+      "value": "   ",
+      "expected_status": 400,
+      "expected_message": "Invalid input"
+    },
+    {
+      "test_case": "Leading Spaces ID",
+      "username": "jas",
+      "field": "categoryCode",
+      "value": " leading",
+      "expected_status": 200,
+      "expected_message": "successfully added"
+    },
+    {
+      "test_case": "Trailing Spaces ID",
+      "username": "jas",
+      "field": "categoryCode",
+      "value": "Trailing ",
+      "expected_status": 200,
+      "expected_message": "successfully added"
+    },
+    {
+      "test_case": "Special Characters",
+      "username": "jas",
+      "field": "categoryCode",
+      "value": "@",
+      "expected_status": 200,
+      "expected_message": "successfully added"
+    },
+
+    {
+      "test_case": "Valid Book Creation",
+      "username": "jas",
+      "expected_status": 200,
+      "expected_message": "successfully added"
+    }
+
+  ]
+}

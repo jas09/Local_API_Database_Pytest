@@ -1,0 +1,102 @@
+{
+  "book_id_scenarios": [
+    {
+      "test_case": "Existing Book",
+      "book_id": "API5251",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Non Existing Book",
+      "book_id": "INVALID9999",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Blank Book Id",
+      "book_id": "",
+      "expected_status": 400,
+      "expected_message": "Please provide AuthorName or ID"
+    },
+    {
+      "test_case": "Whitespace Book Id",
+      "book_id": "   ",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Lowercase Book Id",
+      "book_id": "api5251",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Mixed Case Book Id",
+      "book_id": "Api5251",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Leading Spaces",
+      "book_id": " API5251",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Trailing Spaces",
+      "book_id": "API5251 ",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Special Characters",
+      "book_id": "@!#$%^&*1001123",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Only Category Code",
+      "book_id": "API",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Only Book Number",
+      "book_id": "5251",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Invalid Category Code",
+      "book_id": "XYZ5251",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Negative Number",
+      "book_id": "API-5251",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Very Long Book Id",
+      "book_id": "API525112345678901234567890",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "SQL Injection",
+      "book_id": "API5251' OR '1'='1",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "XSS Payload",
+      "book_id": "<script>alert(1)</script>",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Unicode Characters",
+      "book_id": "API测试5251",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    }
+  ]
+}

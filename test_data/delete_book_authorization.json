@@ -1,0 +1,29 @@
+{
+  "delete_book_authorization": [
+    {
+      "test_case": "Admin Can Delete Book",
+      "role": "ADMIN",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Manager Can Delete Book",
+      "role": "MANAGER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "User Cannot Delete Book",
+      "role": "USER",
+      "expected_status": 403
+    },
+    {
+      "test_case": "ReadOnly Cannot Delete Book",
+      "role": "READONLY",
+      "expected_status": 403
+    },
+    {
+      "test_case": "Guest Cannot Delete Book",
+      "role": "GUEST",
+      "expected_status": 403
+    }
+  ]
+}

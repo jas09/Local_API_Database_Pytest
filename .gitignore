@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Pytest
+.pytest_cache/
+
+# Allure generated results
+allure-results/
+allure-report/
+AllureReports/
+
+# HTML reports
+reports/
+*.html
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Text Files
+interview
+commands.txt
+Framework_Explanation
+Tag mapping for Framework
+
+# Retry Demo file
+test_retry_demo.py

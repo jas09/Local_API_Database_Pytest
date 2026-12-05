@@ -1,0 +1,18 @@
+{
+  "add_delete_book_e2e": [
+    {
+      "test_case": "Admin Add And Delete Book",
+      "role": "ADMIN",
+      "add_book_status": 200,
+      "delete_book_status": 200,
+      "delete_message": "book is successfully deleted"
+    },
+    {
+      "test_case": "Manager Add And Delete Book",
+      "role": "MANAGER",
+      "add_book_status": 200,
+      "delete_book_status": 200,
+      "delete_message": "book is successfully deleted"
+    }
+  ]
+}

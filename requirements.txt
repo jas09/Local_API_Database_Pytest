@@ -1,0 +1,5 @@
+pytest==9.2.0
+pytest-xdist==3.8.0
+allure-pytest==2.16.2
+requests==2.34.2
+mysql-connector-python==26.10.0

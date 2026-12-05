@@ -1,0 +1,79 @@
+{
+  "delete_existing_book": [
+    {
+      "test_case": "Delete Existing Book By Admin",
+      "role": "ADMIN",
+      "expected_status": 200,
+      "expected_message": "book is successfully deleted"
+    },
+    {
+      "test_case": "Delete Existing Book By MANAGER",
+      "role": "MANAGER",
+      "expected_status": 200,
+      "expected_message": "book is successfully deleted"
+    }
+  ],
+  "delete_non_existing_book": [
+    {
+      "test_case": "Delete Invalid Book Id",
+      "book_id": "INVALID9999",
+      "role": "ADMIN",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Delete Blank Book Id",
+      "book_id": "",
+      "role": "ADMIN",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Delete Whitespace Book Id",
+      "book_id": "   ",
+      "role": "ADMIN",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Delete Invalid Book Id",
+      "book_id": "INVALID9999",
+      "role": "MANAGER",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Delete Blank Book Id",
+      "book_id": "",
+      "role": "MANAGER",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    },
+    {
+      "test_case": "Delete Whitespace Book Id",
+      "book_id": "   ",
+      "role": "MANAGER",
+      "expected_status": 404,
+      "expected_message": "Book not found"
+    }
+  ],
+  "delete_same_book_twice": [
+    {
+      "test_case": "Admin Deletes Same Book Twice",
+      "role": "ADMIN",
+      "first_delete_status": 200,
+      "second_delete_status": 404,
+      "success_message": "book is successfully deleted",
+      "failure_message": "Book not found"
+    },
+    {
+      "test_case": "Manager Deletes Same Book Twice",
+      "role": "MANAGER",
+      "first_delete_status": 200,
+      "second_delete_status": 404,
+      "success_message": "book is successfully deleted",
+      "failure_message": "Book not found"
+    }
+  ]
+}
+

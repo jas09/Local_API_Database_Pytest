@@ -1,0 +1,29 @@
+{
+  "get_book_authorization": [
+    {
+      "test_case": "Admin Can Access Get Book",
+      "role": "ADMIN",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Manager Can Access Get Book",
+      "role": "MANAGER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "User Can Access Get Book",
+      "role": "USER",
+      "expected_status": 200
+    },
+    {
+      "test_case": "ReadOnly Can Access Get Book",
+      "role": "READONLY",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Guest Can Access Get Book",
+      "role": "GUEST",
+      "expected_status": 200
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "delete_book_db_validation": [
+    {
+      "test_case": "Admin Deletes Book And Verify In DB",
+      "role": "ADMIN",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Manager Deletes Book And Verify In DB",
+      "role": "MANAGER",
+      "expected_status": 200
+    }
+  ]
+}

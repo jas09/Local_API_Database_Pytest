@@ -1,0 +1,27 @@
+{
+  "author_search_scenarios": [
+    {
+      "test_case": "Valid Author",
+      "author": "Pushpa1",
+      "expected_status": 200
+    },
+    {
+      "test_case": "Non Existing Author",
+      "author": "UnknownAuthor",
+      "expected_status": 404,
+      "expected_message": "No books found for this author"
+    },
+    {
+      "test_case": "Blank Author",
+      "author": "",
+      "expected_status": 400,
+      "expected_message": "Please provide AuthorName or ID"
+    },
+    {
+      "test_case": "Whitespace Author",
+      "author": "   ",
+      "expected_status": 404,
+      "expected_message": "No books found for this author"
+    }
+  ]
+}

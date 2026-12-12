@@ -76,7 +76,7 @@ pipeline {
         script {
             if (env.BRANCH_NAME == 'main') {
 
-                def commitMessage = bat(script: 'git log -1 --pretty=%B',returnStdout: true).trim()
+                def commitMessage = bat(script: 'git log -1 --pretty=%%B',returnStdout: true).trim()
                     echo "Commit Message: ${commitMessage}"
 
                 def parts = commitMessage.tokenize(' ')

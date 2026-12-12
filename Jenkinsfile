@@ -81,7 +81,6 @@ pipeline {
 
                 def parts = commitMessage.tokenize(' ')
                 env.JIRA_ISSUE_KEY = parts.find { it ==~ /[A-Z]+-\d+/ } ?: ''}
-                }
 
             else {
                 def parts = env.BRANCH_NAME.tokenize('-')

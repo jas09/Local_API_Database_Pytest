@@ -73,14 +73,25 @@ pipeline {
             reportBuildPolicy: 'ALWAYS'
         ])
 
+        script {
+            def jiraMatcher = (env.BRANCH_NAME =~ /([A-Z]+-\d+)/)
+
+            if (jiraMatcher) {
+                env.JIRA_ISSUE_KEY = jiraMatcher[0][1]
+                echo "Detected Jira Issue: ${env.JIRA_ISSUE_KEY}"
+            } else {
+                env.JIRA_ISSUE_KEY = ""
+                echo "No Jira issue found in branch name"
+            }
+
         jiraSendBuildInfo(
             site: 'azharullamohammed2.atlassian.net',
-            branch: 'SCRUM-8-main'
-        )
+//             branch: 'SCRUM-8-main'
+            branch: env.BRANCH_NAME)
 
-        script {
             if (fileExists('reports/junit-results.xml')) {
-                withEnv(["PIPELINE_RESULT=${currentBuild.currentResult ?: 'UNKNOWN'}"]) {
+                withEnv(["PIPELINE_RESULT=${currentBuild.currentResult ?: 'UNKNOWN'}",
+                         "JIRA_ISSUE_KEY=${env.JIRA_ISSUE_KEY}"]) {
                     withCredentials([
                         usernamePassword(
                             credentialsId: 'jira-api-creds',

@@ -9,7 +9,8 @@ def main():
     build_url = os.environ["BUILD_URL"]
     build_number = os.environ["BUILD_NUMBER"]
     build_status = os.environ["PIPELINE_RESULT"]
-    issue_key = os.environ["JIRA_ISSUE_KEY"]
+    # issue_key = os.environ["JIRA_ISSUE_KEY"]
+    issue_key = os.environ.get("JIRA_ISSUE_KEY")
 
     if not issue_key:
         print("No Jira issue key found. Skipping Jira comment.")

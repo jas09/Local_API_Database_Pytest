@@ -74,15 +74,25 @@ pipeline {
         ])
 
         script {
-            def parts = env.BRANCH_NAME.tokenize('-')
+            if (env.BRANCH_NAME == 'main') {
 
-            if (parts.size() >= 2) {
-                env.JIRA_ISSUE_KEY = "${parts[0]}-${parts[1]}"
-                echo "Detected Jira Issue: ${env.JIRA_ISSUE_KEY}"
-            } else {
-                env.JIRA_ISSUE_KEY = ""
-                echo "No Jira issue found"
-            }
+                def commitMessage = bat(script: 'git log -1 --pretty=%B',returnStdout: true).trim()
+                    echo "Commit Message: ${commitMessage}"
+
+                def parts = commitMessage.tokenize(' ')
+                env.JIRA_ISSUE_KEY = parts.find { it ==~ /[A-Z]+-\d+/ } ?: ''}
+
+            else {
+                def parts = env.BRANCH_NAME.tokenize('-')
+
+                if (parts.size() >= 2) {
+                    env.JIRA_ISSUE_KEY = "${parts[0]}-${parts[1]}"
+                    echo "Detected Jira Issue: ${env.JIRA_ISSUE_KEY}"
+                } else {
+                    env.JIRA_ISSUE_KEY = ""
+                    echo "No Jira issue found"
+                }
+                }
 
         jiraSendBuildInfo(
             site: 'azharullamohammed2.atlassian.net',

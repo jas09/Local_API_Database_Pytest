@@ -74,14 +74,14 @@ pipeline {
         ])
 
         script {
-            def jiraMatcher = (env.BRANCH_NAME =~ /([A-Z]+-\d+)/)
+            def parts = env.BRANCH_NAME.tokenize('-')
 
-            if (jiraMatcher) {
-                env.JIRA_ISSUE_KEY = jiraMatcher[0][1]
+            if (parts.size() >= 2) {
+                env.JIRA_ISSUE_KEY = "${parts[0]}-${parts[1]}"
                 echo "Detected Jira Issue: ${env.JIRA_ISSUE_KEY}"
             } else {
                 env.JIRA_ISSUE_KEY = ""
-                echo "No Jira issue found in branch name"
+                echo "No Jira issue found"
             }
 
         jiraSendBuildInfo(

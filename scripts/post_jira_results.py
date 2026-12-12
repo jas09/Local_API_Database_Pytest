@@ -14,7 +14,7 @@ def main():
     jira_url = (
         "https://azharullamohammed2.atlassian.net"
         f"/rest/api/3/issue/{issue_key}/comment")
-    
+
     root = ET.parse(report_path).getroot()
     if root.tag.endswith("testsuite"):
         suites = [root]

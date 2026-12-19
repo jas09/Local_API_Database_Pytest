@@ -18,6 +18,29 @@ pipeline {
             }
         }
 
+        stage('Determine Test Suite') {
+            steps {
+                script {
+
+                    def commitMessage = bat(script: '@git log -1 --pretty=%%s',returnStdout: true).trim()
+                    echo "Commit Message: ${commitMessage}"
+
+                    // Default test suite
+                    env.TEST_SUITE = 'all'
+
+                    // Identify the requested suite
+                    def matcher = (commitMessage =~ /(?i)\[(smoke|sanity|regression|all)\]/)
+
+                    if (matcher.find()) {
+                        env.TEST_SUITE = matcher.group(1).toLowerCase()
+                    }
+
+                    echo "Selected Test Suite: ${env.TEST_SUITE}"
+                }
+            }
+        }
+
+
         stage('Setup Python Environment') {
             steps {
                 bat '''
@@ -43,16 +66,25 @@ pipeline {
                         variable: 'DB_PASSWORD'
                     )
                 ]) {
-                    bat '''
-                        if not exist reports mkdir reports
-                        if not exist allure-results mkdir allure-results
+                    script {
 
-                        %VENV%\\Scripts\\python.exe -m pytest tests --alluredir=allure-results --junitxml=reports/junit-results.xml
-                    '''
+                        def markerOption = ''
+
+                        if (env.TEST_SUITE != 'all') {
+                            markerOption = "-m ${env.TEST_SUITE}"
+                        }
+
+                        echo "Executing ${env.TEST_SUITE} Test Suite"
+                        bat '''
+                            if not exist reports mkdir reports
+                            if not exist allure-results mkdir allure-results
+
+                            %VENV%\\Scripts\\python.exe -m pytest tests ${markerOption} --alluredir=allure-results --junitxml=reports/junit-results.xml
+                        '''
+                    }
                 }
             }
         }
-    }
 
     post {
     always {

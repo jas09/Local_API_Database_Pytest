@@ -9,6 +9,7 @@ from database.book_queries import get_book_by_ID_database
 @allure.story("Add Delete Book Flow")
 @pytest.mark.e2e
 @pytest.mark.regression
+@pytest.mark.smoke
 @pytest.mark.parametrize("scenario",build_role_user_scenarios(get_add_delete_book_e2e_data()),
                         ids=lambda scenario: f'{scenario["test_case"]} - User:{scenario["username"]}')
 def test_add_delete_book_e2e(token_factory,scenario):

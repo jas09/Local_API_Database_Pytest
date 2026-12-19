@@ -6,6 +6,9 @@ from utils.data_reader import get_book_by_author_scenarios
 
 @allure.feature("Get Book")
 @allure.story("By Author")
+@pytest.mark.regression
+@pytest.mark.sanity
+@pytest.mark.smoke
 @pytest.mark.parametrize("scenario",get_book_by_author_scenarios(),
                          ids=lambda scenario: f'{scenario["test_case"]}')
 def test_get_book_authorization(token_factory,scenario):

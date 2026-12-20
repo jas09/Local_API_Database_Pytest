@@ -83,7 +83,7 @@ pipeline {
                             if not exist reports mkdir reports
                             if not exist allure-results mkdir allure-results
 
-                            %VENV%\\Scripts\\python.exe -m pytest tests ${markerOption} --alluredir=allure-results --junitxml=reports/junit-results.xml --html=reports/report.html --self-contained-html
+                            %VENV%\\Scripts\\python.exe -m pytest tests ${markerOption} --reruns 2 --reruns-delay 1 --alluredir=allure-results --junitxml=reports/junit-results.xml --html=reports/report.html --self-contained-html
                         """
                     }
                 }

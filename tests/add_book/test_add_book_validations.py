@@ -7,6 +7,9 @@ from utils.book_payload_factory import get_payload
 
 @allure.feature("Add Book")
 @allure.story("Payload Validation")
+@pytest.mark.regression
+@pytest.mark.sanity
+@pytest.mark.smoke
 @pytest.mark.parametrize("scenario",get_addbook_validation_scenarios(),
                          ids=lambda scenario: f'TestCase:{scenario["test_case"]} - User:{scenario["username"]}')
 def test_add_book_validations(token_factory,scenario):

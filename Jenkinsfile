@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,6 +16,31 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
+            }
+        }
+
+        stage('Determine Test Suite') {
+            steps {
+                script {
+                    def commitMessage = bat(
+                        script: '@git log -1 --pretty=%%s',
+                        returnStdout: true
+                    ).trim()
+
+                    echo "Commit Message: ${commitMessage}"
+
+                    // Default test suite
+                    env.TEST_SUITE = 'all'
+
+                    // Identify requested suite from commit message
+                    def matcher = (commitMessage =~ /(?i)\[(smoke|sanity|regression|all)\]/)
+
+                    if (matcher.find()) {
+                        env.TEST_SUITE = matcher.group(1).toLowerCase()
+                    }
+
+                    echo "Selected Test Suite: ${env.TEST_SUITE}"
+                }
             }
         }
 
@@ -43,81 +69,113 @@ pipeline {
                         variable: 'DB_PASSWORD'
                     )
                 ]) {
-                    bat '''
-                        if not exist reports mkdir reports
-                        if not exist allure-results mkdir allure-results
+                    script {
 
-                        %VENV%\\Scripts\\python.exe -m pytest tests --alluredir=allure-results --junitxml=reports/junit-results.xml
-                    '''
+                        def markerOption = ''
+
+                        if (env.TEST_SUITE != 'all') {
+                            markerOption = "-m ${env.TEST_SUITE}"
+                        }
+
+                        echo "Executing ${env.TEST_SUITE} Test Suite"
+
+                        bat """
+                            if not exist reports mkdir reports
+                            if not exist allure-results mkdir allure-results
+
+                            %VENV%\\Scripts\\python.exe -m pytest tests ${markerOption} --reruns 2 --reruns-delay 1 --alluredir=allure-results --junitxml=reports/junit-results.xml --html=reports/report.html --self-contained-html
+                        """
+                    }
                 }
             }
         }
     }
 
     post {
-    always {
-        publishHTML(target: [
-            reportDir: 'reports',
-            reportFiles: 'report*.html',
-            reportName: 'API Database Test Report',
-            keepAll: true,
-            alwaysLinkToLastBuild: true,
-            allowMissing: false
-        ])
+        always {
 
-        allure([
-            results: [[path: 'allure-results']],
-            includeProperties: false,
-            jdk: '',
-            properties: [],
-            reportBuildPolicy: 'ALWAYS'
-        ])
+            // Publish HTML test report
+            publishHTML(target: [
+                reportDir: 'reports',
+                reportFiles: 'report.html',
+                reportName: 'API Database Test Report',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: true
+            ])
 
-        script {
-            if (env.BRANCH_NAME == 'main') {
+            // Publish Allure report
+            allure([
+                results: [[path: 'allure-results']],
+                includeProperties: false,
+                jdk: '',
+                properties: [],
+                reportBuildPolicy: 'ALWAYS'
+            ])
 
-                def commitMessage = bat(script: 'git log -1 --pretty=%%B',returnStdout: true).trim()
+            script {
+
+                // Identify Jira issue
+                if (env.BRANCH_NAME == 'main') {
+
+                    def commitMessage = bat(
+                        script: '@git log -1 --pretty=%%B',
+                        returnStdout: true
+                    ).trim()
+
                     echo "Commit Message: ${commitMessage}"
 
-                def parts = commitMessage.tokenize(' ')
-                env.JIRA_ISSUE_KEY = parts.find { it ==~ /[A-Z]+-\d+/ } ?: ''}
+                    def matcher = commitMessage =~ /(?i)\b([A-Z][A-Z0-9]*-\d+)\b/
 
-            else {
-                def parts = env.BRANCH_NAME.tokenize('-')
+                    env.JIRA_ISSUE_KEY = matcher.find()
+                        ? matcher.group(1).toUpperCase()
+                        : ''
 
-                if (parts.size() >= 2) {
-                    env.JIRA_ISSUE_KEY = "${parts[0]}-${parts[1]}"
-                    echo "Detected Jira Issue: ${env.JIRA_ISSUE_KEY}"
                 } else {
-                    env.JIRA_ISSUE_KEY = ""
-                    echo "No Jira issue found"
-                }
-                }
 
-        jiraSendBuildInfo(
-            site: 'azharullamohammed2.atlassian.net',
-//             branch: 'SCRUM-8-main'
-            branch: env.BRANCH_NAME)
+                    def branchMatcher = env.BRANCH_NAME =~ /(?i)([A-Z][A-Z0-9]*-\d+)/
 
-            if (fileExists('reports/junit-results.xml')) {
-                withEnv(["PIPELINE_RESULT=${currentBuild.currentResult ?: 'UNKNOWN'}",
-                         "JIRA_ISSUE_KEY=${env.JIRA_ISSUE_KEY}"]) {
-                    withCredentials([
-                        usernamePassword(
-                            credentialsId: 'jira-api-creds',
-                            usernameVariable: 'JIRA_EMAIL',
-                            passwordVariable: 'JIRA_API_TOKEN'
-                        )
-                    ]) {
-                        bat '''
-                            %VENV%\\Scripts\\python.exe scripts\\post_jira_results.py
-                        '''
+                    if (branchMatcher.find()) {
+                        env.JIRA_ISSUE_KEY = branchMatcher.group(1).toUpperCase()
+                        echo "Detected Jira Issue: ${env.JIRA_ISSUE_KEY}"
+                    } else {
+                        env.JIRA_ISSUE_KEY = ''
+                        echo 'No Jira issue found'
                     }
                 }
-            } else {
-                echo 'JUnit XML not found; skipping Jira test summary comment.'
+
+                // Send Jenkins build information to Jira
+                jiraSendBuildInfo(
+                    site: 'azharullamohammed2.atlassian.net',
+                    branch: env.BRANCH_NAME ?: 'main'
+                )
+
+                // Post test execution summary to Jira
+                if (fileExists('reports/junit-results.xml')) {
+
+                    withEnv([
+                        "PIPELINE_RESULT=${currentBuild.currentResult ?: 'UNKNOWN'}",
+                        "JIRA_ISSUE_KEY=${env.JIRA_ISSUE_KEY}"
+                    ]) {
+
+                        withCredentials([
+                            usernamePassword(
+                                credentialsId: 'jira-api-creds',
+                                usernameVariable: 'JIRA_EMAIL',
+                                passwordVariable: 'JIRA_API_TOKEN'
+                            )
+                        ]) {
+
+                            bat '''
+                                %VENV%\\Scripts\\python.exe scripts\\post_jira_results.py
+                            '''
+                        }
+                    }
+
+                } else {
+                    echo 'JUnit XML not found; skipping Jira test summary comment.'
+                }
             }
         }
     }
-}
 }

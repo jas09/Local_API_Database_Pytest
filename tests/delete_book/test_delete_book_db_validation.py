@@ -10,6 +10,7 @@ from database.book_queries import get_book_by_ID_database
 @allure.story("DB Validation")
 @pytest.mark.db
 @pytest.mark.regression
+@pytest.mark.sanity
 @pytest.mark.parametrize("scenario",build_role_user_scenarios(get_deleteBook_dbValidation_scenarios()),
     ids=lambda scenario:f'{scenario["test_case"]} - User:{scenario["username"]}')
 def test_delete_book_db_validation(token_factory,scenario):

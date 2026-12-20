@@ -7,6 +7,9 @@ from database.user_queries import get_user_by_role
 
 @allure.feature("Get Book")
 @allure.story("Authorization")
+@pytest.mark.regression
+@pytest.mark.sanity
+@pytest.mark.smoke
 @pytest.mark.parametrize("scenario",build_role_user_scenarios(get_book_authorization_scenarios()),
                          ids=lambda scenario: f'{scenario["test_case"]} - User: {scenario["username"]}')
 def test_get_book_authorization(token_factory,scenario):

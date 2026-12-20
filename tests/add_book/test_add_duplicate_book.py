@@ -9,6 +9,8 @@ from database.user_queries import get_user_by_role
 
 @allure.feature("Add Book")
 @allure.story("Duplicate Book")
+@pytest.mark.regression
+@pytest.mark.sanity
 @pytest.mark.parametrize("scenario",build_role_user_scenarios(get_duplicate_book_scenarios()),
     ids=lambda scenario: f'Testcase: {scenario["test_case"]} - User:{scenario["username"]}')
 def test_add_duplicate_book(token_factory,scenario):

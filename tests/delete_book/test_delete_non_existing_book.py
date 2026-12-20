@@ -7,6 +7,8 @@ from api.books_api import delete_book
 
 @allure.feature("Delete Book")
 @allure.story("Delete Non Existing Book")
+@pytest.mark.regression
+@pytest.mark.sanity
 @pytest.mark.parametrize("scenario",build_role_user_scenarios(get_delete_non_existing_book_scenario()),
                          ids=lambda scenario: f'TestCase:{scenario["test_case"]} - User:{scenario["username"]}')
 def test_delete_non_existing_book(token_factory,scenario):

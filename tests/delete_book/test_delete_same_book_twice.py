@@ -6,6 +6,8 @@ from api.books_api import create_book,delete_book
 
 @allure.feature("Delete Book")
 @allure.story("Delete Same Book Twice")
+@pytest.mark.regression
+@pytest.mark.sanity
 @pytest.mark.parametrize("scenario",build_role_user_scenarios(get_delete_same_book_twice()),
                          ids=lambda scenario: f'Testcase: {scenario["test_case"]} - User:{scenario["username"]}')
 def test_delete_same_book_twice(token_factory,scenario):
